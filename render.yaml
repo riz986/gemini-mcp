@@ -3,7 +3,7 @@ services:
     name: gemini-mcp-hina
     runtime: node
     plan: free
-    buildCommand: npm install --ignore-scripts && npx tsc
+    buildCommand: npm install --ignore-scripts --legacy-peer-deps && npx tsc
     startCommand: node dist/http-server.js
     healthCheckPath: /health
     envVars:
