@@ -2,40 +2,37 @@ import { createServer, IncomingMessage, ServerResponse } from 'node:http';
 import { timingSafeEqual } from 'node:crypto';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
-import { loadEnvFile } from './utils/env-loader.js';
 import { initGeminiClient } from './gemini-client.js';
 import { getEnabledToolGroups } from './tools/tool-groups.js';
 import { registerQueryTool } from './tools/query.js';
 import { registerBrainstormTool } from './tools/brainstorm.js';
-import { registerAnalyzeTools } from './tools/analyze.js';
+import { registerAnalyzeTool } from './tools/analyze.js';
 import { registerSummarizeTool } from './tools/summarize.js';
-import { registerImageGenTools } from './tools/image-gen.js';
-import { registerImageEditTools } from './tools/image-edit.js';
-import { registerVideoGenTools } from './tools/video-gen.js';
-import { registerCodeExecTools } from './tools/code-exec.js';
-import { registerSearchTools } from './tools/search.js';
-import { registerStructuredTools } from './tools/structured.js';
-import { registerYoutubeTools } from './tools/youtube.js';
-import { registerDocumentTools } from './tools/document.js';
-import { registerUrlContextTools } from './tools/url-context.js';
-import { registerCacheTools } from './tools/cache.js';
-import { registerSpeechTools } from './tools/speech.js';
-import { registerTokenCountTools } from './tools/token-count.js';
-import { registerDeepResearchTools } from './tools/deep-research.js';
-import { registerImageAnalyzeTools } from './tools/image-analyze.js';
+import { registerImageGenTool } from './tools/image-gen.js';
+import { registerImageEditTool } from './tools/image-edit.js';
+import { registerVideoGenTool } from './tools/video-gen.js';
+import { registerCodeExecTool } from './tools/code-exec.js';
+import { registerSearchTool } from './tools/search.js';
+import { registerStructuredTool } from './tools/structured.js';
+import { registerYoutubeTool } from './tools/youtube.js';
+import { registerDocumentTool } from './tools/document.js';
+import { registerUrlContextTool } from './tools/url-context.js';
+import { registerCacheTool } from './tools/cache.js';
+import { registerSpeechTool } from './tools/speech.js';
+import { registerTokenCountTool } from './tools/token-count.js';
+import { registerDeepResearchTool } from './tools/deep-research.js';
+import { registerImageAnalyzeTool } from './tools/image-analyze.js';
 
-loadEnvFile();
 const token = process.env.MCP_BEARER_TOKEN || '';
 if (!token) { console.error('MCP_BEARER_TOKEN is required'); process.exit(1); }
 try { await initGeminiClient(); } catch (e) { console.error('Gemini init failed (key may be unset):', e instanceof Error ? e.message : e); }
-
 const REGISTRARS: Record<string, (s: McpServer) => void> = {
-  query: registerQueryTool, brainstorm: registerBrainstormTool, analyze: registerAnalyzeTools,
-  summarize: registerSummarizeTool, 'image-gen': registerImageGenTools, 'image-edit': registerImageEditTools,
-  'video-gen': registerVideoGenTools, 'code-exec': registerCodeExecTools, search: registerSearchTools,
-  structured: registerStructuredTools, youtube: registerYoutubeTools, document: registerDocumentTools,
-  'url-context': registerUrlContextTools, cache: registerCacheTools, speech: registerSpeechTools,
-  'token-count': registerTokenCountTools, 'deep-research': registerDeepResearchTools, 'image-analyze': registerImageAnalyzeTools,
+  query: registerQueryTool, brainstorm: registerBrainstormTool, analyze: registerAnalyzeTool,
+  summarize: registerSummarizeTool, 'image-gen': registerImageGenTool, 'image-edit': registerImageEditTool,
+  'video-gen': registerVideoGenTool, 'code-exec': registerCodeExecTool, search: registerSearchTool,
+  structured: registerStructuredTool, youtube: registerYoutubeTool, document: registerDocumentTool,
+  'url-context': registerUrlContextTool, cache: registerCacheTool, speech: registerSpeechTool,
+  'token-count': registerTokenCountTool, 'deep-research': registerDeepResearchTool, 'image-analyze': registerImageAnalyzeTool,
 };
 function buildServer(): McpServer {
   const server = new McpServer({ name: 'gemini-mcp', version: '0.8.1' }, { capabilities: { tools: {} } });
