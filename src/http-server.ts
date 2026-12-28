@@ -14,7 +14,7 @@ import { registerVideoGenTool } from './tools/video-gen.js';
 import { registerCodeExecTool } from './tools/code-exec.js';
 import { registerSearchTool } from './tools/search.js';
 import { registerStructuredTool } from './tools/structured.js';
-import { registerYoutubeTool } from './tools/youtube.js';
+import { registerYouTubeTool } from './tools/youtube.js';
 import { registerDocumentTool } from './tools/document.js';
 import { registerUrlContextTool } from './tools/url-context.js';
 import { registerCacheTool } from './tools/cache.js';
@@ -22,7 +22,6 @@ import { registerSpeechTool } from './tools/speech.js';
 import { registerTokenCountTool } from './tools/token-count.js';
 import { registerDeepResearchTool } from './tools/deep-research.js';
 import { registerImageAnalyzeTool } from './tools/image-analyze.js';
-
 const token = process.env.MCP_BEARER_TOKEN || '';
 if (!token) { console.error('MCP_BEARER_TOKEN is required'); process.exit(1); }
 try { await initGeminiClient(); } catch (e) { console.error('Gemini init failed (key may be unset):', e instanceof Error ? e.message : e); }
@@ -30,7 +29,7 @@ const REGISTRARS: Record<string, (s: McpServer) => void> = {
   query: registerQueryTool, brainstorm: registerBrainstormTool, analyze: registerAnalyzeTool,
   summarize: registerSummarizeTool, 'image-gen': registerImageGenTool, 'image-edit': registerImageEditTool,
   'video-gen': registerVideoGenTool, 'code-exec': registerCodeExecTool, search: registerSearchTool,
-  structured: registerStructuredTool, youtube: registerYoutubeTool, document: registerDocumentTool,
+  structured: registerStructuredTool, youtube: registerYouTubeTool, document: registerDocumentTool,
   'url-context': registerUrlContextTool, cache: registerCacheTool, speech: registerSpeechTool,
   'token-count': registerTokenCountTool, 'deep-research': registerDeepResearchTool, 'image-analyze': registerImageAnalyzeTool,
 };
